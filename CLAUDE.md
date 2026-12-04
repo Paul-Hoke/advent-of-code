@@ -21,13 +21,14 @@ advent-of-code/
 ## Languages and Structure
 
 ### Java Solutions (2022, 2024-2025)
+- **JDK**: Java 25 (Temurin 25 LTS)
 - **Location**: `{year}/java/src/com/paul/day{X}/`
 - **Package Structure**: One package per day with solution classes
 - **Naming Pattern**: Each day has:
   - `{SolutionName}.java` - Part 1 solution
   - `{SolutionName}Part2.java` - Part 2 solution
   - Supporting utility classes as needed
-- **Compilation**: Automatic via IntelliJ IDEA
+- **Compilation**: Automatic via IntelliJ IDEA (if compiling with `javac` on the CLI, pass `-proc:full` so Lombok annotation processing runs on JDK 23+)
 - **Build Artifacts**: Compiled to `out/production/advent-of-code/`
 
 ### Go Solutions (2023)
@@ -60,8 +61,9 @@ go run day{X}.go             # Run solution (if main function exists)
 
 ### Java Libraries
 - **commons-lang3-3.17.0.jar**: Apache Commons Lang utilities
-- **lombok.jar**: Annotation processor for reducing boilerplate
-- **Configured in**: `.idea/libraries/commons_lang3_3_17_0.xml`
+- **guava-33.5.0-jre.jar**: Google Guava utilities
+- **lombok.jar** (v1.18.46): Annotation processor for reducing boilerplate (Java 25 compatible)
+- **Configured in**: `.idea/advent-of-code.iml` and `.idea/libraries/commons_lang3_3_17_0.xml`
 - **Annotation Processing**: Enabled in `.idea/compiler.xml`
 
 ### Go Dependencies
@@ -104,12 +106,11 @@ public class SolutionName {
 - **Compiler Settings**: `.idea/compiler.xml` (annotation processing enabled)
 - **Libraries**: `.idea/libraries/` (library definitions)
 - **Version Control**: `.idea/vcs.xml` (Git configured)
-- **Ignored in Git**: Only `.idea/workspace.xml` (editor state), everything else committed
+- **Ignored in Git**: `.idea/` and `/out/` are ignored via `.gitignore`
 
 ### Git Status
 - Active branch: `main`
-- Modified files tracked with `.idea/` configuration files
-- Build artifacts in `out/` (not explicitly ignored but can be added)
+- `.idea/` configuration files and `out/` build artifacts are ignored in `.gitignore`
 
 ## Common Tasks
 
